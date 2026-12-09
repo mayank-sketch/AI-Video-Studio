@@ -1,0 +1,490 @@
+
+/* ============================== */
+/* GLOBAL THEME */
+/* ============================== */
+
+:root {
+    color-scheme: dark;
+
+    --bg: #101119;
+    --panel: #1b1d28;
+    --line: #303340;
+    --accent: #a78bfa;
+    --purple: #7c3aed;
+    --muted: #a6a9b8;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: #eee;
+    font: 14px system-ui, sans-serif;
+}
+
+
+/* ============================== */
+/* HEADER */
+/* ============================== */
+
+header, footer {
+    padding: 18px 24px;
+    border-bottom: 1px solid var(--line);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+header strong {
+    font-size: 20px;
+    color: var(--accent);
+}
+
+small, .hint, footer {
+    color: var(--muted);
+}
+
+.tag {
+    font-size: 12px;
+    background: #292b38;
+    padding: 6px 10px;
+    border-radius: 20px;
+}
+
+
+/* ============================== */
+/* MAIN WORKSPACE */
+/* ============================== */
+
+.workspace {
+    display: grid;
+
+    grid-template-columns:
+        220px minmax(0, 1fr) 255px;
+
+    gap: 12px;
+    padding: 12px;
+
+    max-width: 1800px;
+    margin: auto;
+}
+
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 16px;
+    min-width: 0;
+}
+
+h2 {
+    font-size: 15px;
+    margin: 0 0 16px;
+}
+
+h3 {
+    font-size: 14px;
+    color: var(--accent);
+    margin: 20px 0 12px;
+}
+
+
+/* ============================== */
+/* COMMON BUTTONS AND INPUTS */
+/* ============================== */
+
+button,
+.button,
+select,
+input[type="number"] {
+
+    font: inherit;
+    color: inherit;
+
+    background: #2b2e3b;
+    border: 1px solid #414454;
+    border-radius: 6px;
+
+    padding: 8px 12px;
+}
+
+button, .button, select {
+    cursor: pointer;
+}
+
+button:hover:not(:disabled),
+.button:hover {
+    background: #41405b;
+}
+
+button:disabled,
+fieldset:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.primary, .import {
+    background: var(--purple);
+    border-color: var(--purple);
+}
+
+.import:focus-within,
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+
+/* ============================== */
+/* MEDIA LIBRARY */
+/* ============================== */
+
+.import {
+    display: block;
+    text-align: center;
+    position: relative;
+}
+
+.import input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    width: 100%;
+    cursor: pointer;
+}
+
+.media {
+    display: block;
+    text-align: left;
+    width: 100%;
+    margin: 8px 0;
+    overflow-wrap: anywhere;
+}
+
+.media.active {
+    border-color: var(--accent);
+    background: #352951;
+}
+
+.media small {
+    display: block;
+    margin-top: 4px;
+}
+
+
+/* ============================== */
+/* VIDEO PREVIEW MONITOR */
+/* ============================== */
+
+.screen {
+    position: relative;
+    background: #050609;
+    aspect-ratio: 16 / 9;
+    border-radius: 7px;
+    overflow: hidden;
+}
+
+video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+#empty {
+    position: absolute;
+    inset: 0;
+
+    display: grid;
+    place-items: center;
+
+    color: var(--muted);
+    pointer-events: none;
+}
+
+#empty[hidden] {
+    display: none;
+}
+
+
+/* ============================== */
+/* VIDEO CONTROLS */
+/* ============================== */
+
+.spread, .controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.controls {
+    justify-content: center;
+    margin-top: 12px;
+}
+
+.secondary {
+    border-top: 1px solid var(--line);
+    padding-top: 12px;
+}
+
+
+/* ============================== */
+/* RANGE SLIDERS */
+/* ============================== */
+
+input[type="range"] {
+    width: 100%;
+    accent-color: var(--accent);
+    cursor: pointer;
+    margin: 12px 0;
+}
+
+#volume {
+    width: 90px;
+    margin: 0;
+}
+
+#clock, #percent, dd {
+    font-variant-numeric: tabular-nums;
+}
+
+#percent, #selected {
+    color: var(--accent);
+}
+
+#status, #trimStatus {
+    font-size: 12px;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+}
+
+
+/* ============================== */
+/* PROPERTIES INSPECTOR */
+/* ============================== */
+
+dl {
+    margin: 0;
+}
+
+dt {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 10px;
+}
+
+dd {
+    margin: 4px 0;
+    overflow-wrap: anywhere;
+}
+
+fieldset {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+}
+
+#trimControls label {
+    display: block;
+    margin: 12px 0 6px;
+}
+
+#trimControls input,
+#trimControls button {
+    width: 100%;
+    margin-bottom: 7px;
+}
+
+#trimControls dl {
+    margin-bottom: 15px;
+}
+
+
+/* ============================== */
+/* EDITING TIMELINE */
+/* ============================== */
+
+.timeline {
+    grid-column: 1 / -1;
+}
+
+.timeline h2 {
+    margin: 0;
+}
+
+.ruler {
+    display: flex;
+    justify-content: space-between;
+
+    margin: 18px 0 8px 35px;
+
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.trackrow {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.trackrow > span {
+    width: 23px;
+    color: var(--muted);
+}
+
+#track {
+    height: 54px;
+    position: relative;
+    flex: 1;
+
+    background: #303340;
+    border-radius: 5px;
+
+    cursor: crosshair;
+    overflow: hidden;
+}
+
+
+/* Selected Video Portion */
+
+#selection {
+    position: absolute;
+
+    height: 100%;
+    width: 0;
+
+    background: var(--purple);
+    border: 1px solid var(--accent);
+
+    pointer-events: none;
+}
+
+
+/* Timeline Playhead */
+
+#playhead {
+    position: absolute;
+
+    left: 0;
+    top: 0;
+
+    height: 100%;
+    width: 2px;
+
+    background: white;
+
+    pointer-events: none;
+    z-index: 2;
+
+    transform: translateX(-50%);
+}
+
+
+/* Timeline Trimming Sliders */
+
+#timelineControls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    gap: 25px;
+
+    margin: 15px 0 0 35px;
+}
+
+
+/* ============================== */
+/* FOOTER */
+/* ============================== */
+
+footer {
+    justify-content: center;
+
+    border-top: 1px solid var(--line);
+    border-bottom: 0;
+
+    text-align: center;
+    font-size: 12px;
+}
+
+
+/* ============================== */
+/* FULLSCREEN MODE */
+/* ============================== */
+
+#player:fullscreen {
+    display: flex;
+    flex-direction: column;
+
+    background: #000;
+
+    border: 0;
+    border-radius: 0;
+
+    overflow: auto;
+}
+
+#player:fullscreen .screen {
+    flex: 1;
+    min-height: 0;
+    aspect-ratio: auto;
+}
+
+#player:fullscreen .controls {
+    flex-shrink: 0;
+}
+
+
+/* ============================== */
+/* RESPONSIVE DESIGN */
+/* ============================== */
+
+@media (max-width: 1000px) {
+
+    .workspace {
+        grid-template-columns:
+            180px minmax(0, 1fr);
+    }
+
+    .inspector {
+        grid-column: 1 / -1;
+    }
+
+}
+
+
+@media (max-width: 650px) {
+
+    .workspace {
+        grid-template-columns: 1fr;
+    }
+
+    .library,
+    .monitor,
+    .inspector,
+    .timeline {
+        grid-column: 1;
+    }
+
+    header {
+        padding: 12px;
+    }
+
+    header small {
+        display: none;
+    }
+
+    #timelineControls {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+}

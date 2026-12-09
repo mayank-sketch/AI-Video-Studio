@@ -1,0 +1,29 @@
+
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+.env.*
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Large video files
+*.mp4
+*.mov
+*.webm
+*.avi
+*.mkv
+
+# Future video processing folders
+uploads/
+exports/
+temp/
+
+# Logs
+*.log
+
+# Build output
+dist/

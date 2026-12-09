@@ -1,0 +1,386 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Video Studio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Application Header -->
+
+    <header>
+
+        <div>
+            <strong>◈ AI Video Studio</strong>
+            <small> / Local workspace</small>
+        </div>
+
+        <span class="tag">v0.1.0 · Prototype</span>
+
+    </header>
+
+
+    <!-- Main Editing Workspace -->
+
+    <main class="workspace">
+
+
+        <!-- ============================== -->
+        <!-- MEDIA LIBRARY -->
+        <!-- ============================== -->
+
+        <aside class="panel library">
+
+            <h2>Media library</h2>
+
+            <label class="button import">
+
+                + Import media
+
+                <input
+                    id="files"
+                    type="file"
+                    accept="video/*"
+                    multiple
+                >
+
+            </label>
+
+            <p class="hint">
+                Videos stay on your device.
+            </p>
+
+            <div id="library"></div>
+
+        </aside>
+
+
+        <!-- ============================== -->
+        <!-- VIDEO PREVIEW MONITOR -->
+        <!-- ============================== -->
+
+        <section class="panel monitor" id="player">
+
+            <h2>Preview monitor</h2>
+
+            <div class="screen">
+
+                <video
+                    id="video"
+                    playsinline
+                    preload="metadata"
+                ></video>
+
+                <div id="empty">
+                    Import a video to start editing
+                </div>
+
+            </div>
+
+
+            <!-- Video Progress -->
+
+            <input
+                id="progress"
+                type="range"
+                min="0"
+                max="100"
+                step="0.01"
+                value="0"
+                aria-label="Playback position"
+                disabled
+            >
+
+            <div class="spread">
+
+                <span id="clock">
+                    00:00 / 00:00
+                </span>
+
+                <span id="percent">
+                    0.0%
+                </span>
+
+            </div>
+
+
+            <!-- Playback Controls -->
+
+            <div class="controls">
+
+                <button id="back">-10s</button>
+
+                <button id="play">Play</button>
+
+                <button id="pause">Pause</button>
+
+                <button id="restart">Restart</button>
+
+                <button id="forward">+10s</button>
+
+            </div>
+
+
+            <!-- Advanced Controls -->
+
+            <div class="controls secondary">
+
+                <button id="mute">Mute</button>
+
+                <input
+                    id="volume"
+                    type="range"
+                    min="0"
+                    max="100"
+                    value="100"
+                    aria-label="Volume"
+                >
+
+                <span id="volumeText">100%</span>
+
+                <label>
+
+                    Speed
+
+                    <select id="speed">
+
+                        <option>0.25</option>
+                        <option>0.5</option>
+                        <option>0.75</option>
+                        <option selected>1</option>
+                        <option>1.25</option>
+                        <option>1.5</option>
+                        <option>1.75</option>
+                        <option>2</option>
+
+                    </select>
+
+                    x
+
+                </label>
+
+                <button id="fullscreen">
+                    Fullscreen
+                </button>
+
+            </div>
+
+            <p id="status" role="status">
+                Ready to import.
+            </p>
+
+        </section>
+
+
+        <!-- ============================== -->
+        <!-- PROPERTIES INSPECTOR -->
+        <!-- ============================== -->
+
+        <aside class="panel inspector">
+
+            <h2>Inspector</h2>
+
+            <dl>
+
+                <dt>File name</dt>
+                <dd id="name">—</dd>
+
+                <dt>Resolution</dt>
+                <dd id="resolution">—</dd>
+
+                <dt>File size</dt>
+                <dd id="size">—</dd>
+
+            </dl>
+
+            <h3>Trim settings</h3>
+
+            <fieldset id="trimControls" disabled>
+
+                <label for="start">
+                    Start point (seconds)
+                </label>
+
+                <input
+                    id="start"
+                    type="number"
+                    min="0"
+                    step="any"
+                    value="0"
+                >
+
+                <button id="setStart">
+                    Set start here (I)
+                </button>
+
+                <label for="end">
+                    End point (seconds)
+                </label>
+
+                <input
+                    id="end"
+                    type="number"
+                    min="0"
+                    step="any"
+                    value="0"
+                >
+
+                <button id="setEnd">
+                    Set end here (O)
+                </button>
+
+                <dl>
+
+                    <dt>Original duration</dt>
+                    <dd id="original">00:00.00</dd>
+
+                    <dt>Selected duration</dt>
+                    <dd id="selected">00:00.00</dd>
+
+                    <dt>Excluded duration</dt>
+                    <dd id="excluded">00:00.00</dd>
+
+                </dl>
+
+                <button id="preview" class="primary">
+                    Preview trim
+                </button>
+
+                <button id="stop" disabled>
+                    Stop preview
+                </button>
+
+                <button id="reset">
+                    Reset trim
+                </button>
+
+            </fieldset>
+
+            <p id="trimStatus" role="status">
+                No video selected.
+            </p>
+
+        </aside>
+
+
+        <!-- ============================== -->
+        <!-- EDITING TIMELINE -->
+        <!-- ============================== -->
+
+        <section class="panel timeline">
+
+            <div class="spread">
+
+                <h2>Editing timeline</h2>
+
+                <span class="hint">
+                    Single video track · Non-destructive
+                </span>
+
+            </div>
+
+            <!-- Timeline Ruler -->
+
+            <div class="ruler" id="ruler">
+
+                <span>00:00</span>
+                <span>00:00</span>
+
+            </div>
+
+
+            <!-- Video Track -->
+
+            <div class="trackrow">
+
+                <span>V1</span>
+
+                <div
+                    id="track"
+                    tabindex="0"
+                    role="slider"
+                    aria-label="Timeline playback position"
+                    aria-valuemin="0"
+                    aria-valuemax="0"
+                    aria-valuenow="0"
+                    aria-disabled="true"
+                >
+
+                    <div id="selection"></div>
+
+                    <div id="playhead"></div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Trimming Sliders -->
+
+            <fieldset id="timelineControls" disabled>
+
+                <label>
+
+                    Start
+
+                    <input
+                        type="range"
+                        id="startRange"
+                        min="0"
+                        max="0"
+                        step="any"
+                        value="0"
+                    >
+
+                </label>
+
+                <label>
+
+                    End
+
+                    <input
+                        type="range"
+                        id="endRange"
+                        min="0"
+                        max="0"
+                        step="any"
+                        value="0"
+                    >
+
+                </label>
+
+            </fieldset>
+
+            <p class="hint">
+                Click the track to seek.
+                Adjust the sliders to select a portion.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- Keyboard Shortcuts -->
+
+    <footer>
+
+        Space / K: play or pause ·
+        ← / →: seek ·
+        ↑ / ↓: volume ·
+        M: mute ·
+        F: fullscreen ·
+        I / O: trim points
+
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
